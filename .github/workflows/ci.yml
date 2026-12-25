@@ -35,3 +35,7 @@ jobs:
         run: npm test
       - name: Type-check and build
         run: npm run build
+      - name: Install Chromium for browser tests
+        run: npx playwright install --with-deps --only-shell chromium
+      - name: Run browser regressions against the build
+        run: npm run test:browser

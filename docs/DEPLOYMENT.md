@@ -11,9 +11,22 @@ npm run preview -- --host 127.0.0.1
 
 Vite writes the site to `dist/`. Keep generated filenames and folder structure intact when serving it. The HTML and lazy Studio exporter use Vite’s generated paths, including their original letter case.
 
+## Browser regressions
+
+After `npm ci` and `npm run build`, run the following from the repository root. Playwright is a locked development dependency for driving Chromium. Install its matching headless shell once per version. On fresh Ubuntu runners CI adds `--with-deps` for system libraries.
+
+```sh
+npx playwright install --only-shell chromium
+npm run test:browser
+```
+
+The suite starts and closes its own loopback Vite preview of `dist/`. Rebuild after source changes. Each test gets fresh browser storage and blocks off-origin requests. The bundled maps serve as fixtures, with a single simulated HTTP 503 on the first Lightning load.
+
+These checks extend the release smoke tests with post-retry sampling and sound, Ocean Flow wrap and cancellation, touch selection and seeking across a viewport change, and Turkish settings after reload. The audio probe samples the digital destination feed. Physical devices, human listening, screen readers and Safari still need separate checks.
+
 ## Review the build
 
-The targeted browser check uses the Playwright CLI and Chromium as external tools. The repository’s lockfile covers the app build and Node tests. With Chromium available to the CLI, serve the build on a case-sensitive filesystem from a separate terminal.
+The four additional checks use the separate Playwright CLI. With Chromium available to the CLI, serve the build on a case-sensitive filesystem from a separate terminal.
 
 ```sh
 python3 -m http.server 4183 --bind 127.0.0.1 --directory dist
