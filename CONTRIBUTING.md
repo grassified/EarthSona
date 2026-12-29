@@ -21,7 +21,7 @@ git push -u origin HEAD
 
 Start with the [bug report form](.github/ISSUE_TEMPLATE/bug_report.yml) or the [feature request form](.github/ISSUE_TEMPLATE/feature_request.yml) when opening an issue. On GitHub, open a pull request against `main` and use the [PR template](.github/pull_request_template.md). Give the PR one purpose, explain why the change matters, and record what you tested. Include before and after screenshots for UI changes. Keep unrelated formatting and refactoring in separate PRs. Preserve existing behavior unless the change deliberately revises it, and explain any user-visible difference. Add focused tests for new behavior and bug fixes, and update affected documentation in the same PR. If a scenario needs manual verification, record the steps and expected result.
 
-CI runs `npm ci`, `npm test`, and `npm run build`. The build runs the TypeScript check before Vite. If CI fails, open the failed step, reproduce its command on Node 22 with a clean install, and push the fix to the same branch. Use `npm run check` to isolate type errors. Check the new run after pushing.
+CI runs `npm ci`, `npm test`, and `npm run build`, then installs Chromium and runs [browser regressions](docs/DEPLOYMENT.md#browser-regressions) with `npm run test:browser`. The build runs the TypeScript check before Vite. If CI fails, open the failed step, reproduce its command on Node 22 with a clean install, and push the fix to the same branch. Use `npm run check` to isolate type errors. Check the new run after pushing.
 
 ## Module boundaries and performance
 
